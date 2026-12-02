@@ -100,7 +100,7 @@ body.en [data-l=en]{display:revert}
     try{localStorage.setItem('rehab.lang',en?'en':'ar')}catch(e){}
   }
   var saved=null;try{saved=localStorage.getItem('rehab.lang')}catch(e){}
-  var en=saved?saved==='en':(!/^ar/i.test(navigator.language||'ar'));
+  var en=(saved==='en');
   apply(en);
   btn.addEventListener('click',function(){apply(!b.classList.contains('en'))});
 })();
