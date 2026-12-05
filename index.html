@@ -97,12 +97,11 @@ body.en [data-l=en]{display:revert}
     document.documentElement.dir=en?'ltr':'rtl';
     btn.textContent=en?'العربية':'English';
     setMail(en);
-    try{localStorage.setItem('rehab.lang',en?'en':'ar')}catch(e){}
   }
-  var saved=null;try{saved=localStorage.getItem('rehab.lang')}catch(e){}
+  var saved=null;try{saved=localStorage.getItem('rehab.lang2')}catch(e){}
   var en=(saved==='en');
   apply(en);
-  btn.addEventListener('click',function(){apply(!b.classList.contains('en'))});
+  btn.addEventListener('click',function(){var n=!b.classList.contains('en');apply(n);try{localStorage.setItem('rehab.lang2',n?'en':'ar')}catch(e){}});
 })();
 </script>
 </body>
